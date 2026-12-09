@@ -9,16 +9,22 @@ export const CRAWLER_RULES = "User-agent: *\nAllow: /\n";
 
 export const NEUTRAL_COPY = {
   da: {
-    body: "Hjemmesiden er midlertidigt sat på pause. Du kan læse mere om ISEN på isenenergy.com.",
-    link: "Besøg ISEN", group: "En del af Freyra Group ApS", privacy: "Privatlivspolitik", home: "GoFreyra",
+    heading: "GoFreyra står bag ISEN",
+    body: "ISEN er vores udviklingsprogram for energiteknologi og software til kraftvarme- og industrianlæg.",
+    secondParagraph: "Læs om teknologien og mulighederne for samarbejde på ISENs hjemmeside.",
+    link: "Læs mere om ISEN", group: "En del af Freyra Group ApS", privacy: "Privatlivspolitik", home: "GoFreyra",
   },
   en: {
-    body: "The website is temporarily on hold. You can read more about ISEN at isenenergy.com.",
-    link: "Visit ISEN", group: "Part of Freyra Group ApS", privacy: "Privacy policy", home: "GoFreyra",
+    heading: "GoFreyra is behind ISEN",
+    body: "ISEN is our development programme for energy technology and software for combined heat and power plants and industrial facilities.",
+    secondParagraph: "Explore the technology and opportunities for collaboration on the ISEN website.",
+    link: "Learn more about ISEN", group: "Part of Freyra Group ApS", privacy: "Privacy policy", home: "GoFreyra",
   },
   de: {
-    body: "Die Website ist vorübergehend pausiert. Mehr über ISEN erfahren Sie auf isenenergy.com.",
-    link: "ISEN besuchen", group: "Teil der Freyra Group ApS", privacy: "Datenschutzerklärung", home: "GoFreyra",
+    heading: "GoFreyra steht hinter ISEN",
+    body: "ISEN ist unser Entwicklungsprogramm für Energietechnologie und Software für Kraft-Wärme-Kopplungs- und Industrieanlagen.",
+    secondParagraph: "Mehr über die Technologie und Möglichkeiten der Zusammenarbeit erfahren Sie auf der ISEN-Website.",
+    link: "Mehr über ISEN", group: "Teil der Freyra Group ApS", privacy: "Datenschutzerklärung", home: "GoFreyra",
   },
 };
 
@@ -48,9 +54,9 @@ export function renderPublicPage(pathname: string, assets: PublicAssets): string
   const prefix = locale === "da" ? "" : `/${locale}`;
   const privacy = /^\/(?:en\/|de\/)?privatlivspolitik\/?$/.test(pathname);
   const policy = PRIVACY_COPY[locale];
-  const title = privacy ? `${t.privacy} | GoFreyra` : "GoFreyra";
+  const title = privacy ? `${t.privacy} | GoFreyra` : "GoFreyra | ISEN";
   // No old marketing descriptions or structured data, including on privacy pages.
-  const description = t.body;
+  const description = privacy ? policy.metaDescription : t.body;
   const section = (heading: string, paragraphs: string[]) => `<section class="neutral-policy-section"><h2>${escapeHtml(heading)}</h2>${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</section>`;
   const policyBody = privacy ? `<article class="neutral-policy"><h1>${escapeHtml(t.privacy)}</h1><p>${escapeHtml(policy.updated)}</p>${policy.translationNotice ? `<p>${escapeHtml(policy.translationNotice)}</p>` : ""}${
     section(policy.controller.title, [policy.controller.description, policy.controller.contact]) +
@@ -61,7 +67,7 @@ export function renderPublicPage(pathname: string, assets: PublicAssets): string
     section(policy.cookies.title, [policy.cookies.description]) +
     section(policy.rights.title, [policy.rights.description, policy.rights.complaint]) +
     section(policy.changes.title, [policy.changes.description])
-  }</article>` : `<div class="neutral-message"><h1>GoFreyra</h1><p>${escapeHtml(t.body)}</p><a class="neutral-primary" href="${ISEN_URL}">${escapeHtml(t.link)}</a></div>`;
+  }</article>` : `<div class="neutral-message"><h1>${escapeHtml(t.heading)}</h1><p>${escapeHtml(t.body)}</p><p>${escapeHtml(t.secondParagraph)}</p><a class="neutral-primary" href="${ISEN_URL}">${escapeHtml(t.link)}</a></div>`;
   return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="robots" content="${ROBOTS}"><meta name="description" content="${escapeHtml(description)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${escapeHtml(assets.styles)}"><style>${assets.neutralCss.replace(/<\/style/gi, "<\\/style")}</style></head><body class="neutral-public"><div class="neutral-shell"><header class="neutral-header"><img src="${escapeHtml(assets.logo)}" width="305" height="100" alt="GoFreyra"><nav aria-label="${locale === "da" ? "Sprog" : locale === "de" ? "Sprache" : "Language"}">${(["da", "en", "de"] as const).map((l) => `<a href="${l === "da" ? "/" : `/${l}`}${privacy ? (l === "da" ? "privatlivspolitik" : "/privatlivspolitik") : ""}" lang="${l}" hreflang="${l}"${l === locale ? ' aria-current="page"' : ""}>${{ da: "Dansk", en: "English", de: "Deutsch" }[l]}</a>`).join("")}</nav></header><main>${policyBody}</main><footer class="neutral-footer"><div><p>GoFreyra ApS</p><p>CVR 45384489</p><p>Bøgevej 4, 7160 Tørring</p><p>${escapeHtml(t.group)}</p></div><a href="${prefix}${privacy ? "/" : "/privatlivspolitik"}">${escapeHtml(privacy ? t.home : t.privacy)}</a></footer></div></body></html>`;
 }
 

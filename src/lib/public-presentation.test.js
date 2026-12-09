@@ -42,6 +42,17 @@ describe("neutral public presentation boundaries", () => {
       expect(html).toContain(PRIVACY_COPY[locale].changes.description);
       expect(html).toContain('name="robots" content="noindex, follow"');
     }
-    expect(NEUTRAL_COPY.da.body).toBe("Hjemmesiden er midlertidigt sat på pause. Du kan læse mere om ISEN på isenenergy.com.");
+  });
+  test("owner-approved ISEN introduction is exact in each language", () => {
+    const expected = {
+      da: ["GoFreyra står bag ISEN", "ISEN er vores udviklingsprogram for energiteknologi og software til kraftvarme- og industrianlæg.", "Læs om teknologien og mulighederne for samarbejde på ISENs hjemmeside.", "Læs mere om ISEN"],
+      en: ["GoFreyra is behind ISEN", "ISEN is our development programme for energy technology and software for combined heat and power plants and industrial facilities.", "Explore the technology and opportunities for collaboration on the ISEN website.", "Learn more about ISEN"],
+      de: ["GoFreyra steht hinter ISEN", "ISEN ist unser Entwicklungsprogramm für Energietechnologie und Software für Kraft-Wärme-Kopplungs- und Industrieanlagen.", "Mehr über die Technologie und Möglichkeiten der Zusammenarbeit erfahren Sie auf der ISEN-Website.", "Mehr über ISEN"],
+    };
+    for (const locale of ["da", "en", "de"]) {
+      const copy = NEUTRAL_COPY[locale];
+      expect([copy.heading, copy.body, copy.secondParagraph, copy.link]).toEqual(expected[locale]);
+    }
+    expect(ISEN_URL).toBe("https://www.isenenergy.com/");
   });
 });

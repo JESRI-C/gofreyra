@@ -51,3 +51,7 @@
 ## Neutral production CSS correction
 - [x] Embed compiled critical CSS and preserve copy/indexing/backend boundaries
 - [x] Verify production CSS, desktop/mobile and GET/HEAD controls; commit without publishing
+
+## ISEN introduction refinement
+- [x] Replace localized public copy and metadata; preserve privacy and indexing controls
+- [x] Verify embedded production CSS and heading wrapping; run tests and commit without deploying
