@@ -41,3 +41,9 @@
 ## Freyra family brandguide (nov 2026)
 - [x] GoFreyra-logo i header/footer, farver, typografi, PageHero, regler i lister, mørk CTA, Landskab/Forgrening
 - [x] Browsertjek 390/1440 px på alle tre sprog; publicér ikke
+
+## Neutral public presentation (December 2026)
+- [x] Gate public HTML with a localized neutral page and noindex; preserve backend and factual sources
+- [x] Keep the existing privacy policy available without marketing navigation
+- [x] Allow crawling and serve an empty sitemap
+- [x] Verify HTTP GET/HEAD, assets and desktop/mobile; commit without publishing

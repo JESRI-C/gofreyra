@@ -2,6 +2,8 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { publicPageResponse } from "./lib/public-presentation";
+import { publicAssets } from "./lib/public-presentation-assets";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -68,6 +70,9 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Intercept public pages before route loading, redirects or marketing metadata.
+    const publicResponse = publicPageResponse(request, publicAssets);
+    if (publicResponse) return publicResponse;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
