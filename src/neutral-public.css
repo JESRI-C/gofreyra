@@ -1,25 +1,28 @@
-/* Only the neutral public document; existing brand tokens and Inter stay authoritative. */
-.neutral-public { margin: 0; }
+/* Critical presentation is embedded in HTML; global tokens and Inter stay authoritative. */
+.neutral-public { margin: 0; background: var(--background, #FBFAF8); color: var(--foreground, #303338); font-family: var(--font-sans, "Inter Variable", "Inter", "Helvetica Neue", system-ui, sans-serif); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.neutral-public *, .neutral-public *::before, .neutral-public *::after { box-sizing: border-box; }
+.neutral-public a { text-underline-offset: 5px; }
+.neutral-public a:focus-visible { outline: 3px solid var(--ring, #245A38); outline-offset: 4px; }
 .neutral-shell { max-width: 1120px; min-height: 100svh; margin: 0 auto; padding: 0 48px; display: flex; flex-direction: column; }
 .neutral-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 0; }
 .neutral-header img { width: 183px; height: 60px; object-fit: contain; }
 .neutral-header nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; }
-.neutral-header a { color: var(--muted-foreground); text-decoration: none; }
-.neutral-header a[aria-current] { color: var(--primary); text-decoration: underline; }
+.neutral-header a { color: var(--muted-foreground, #5A6066); text-decoration: none; }
+.neutral-header a[aria-current] { color: var(--primary, #245A38); text-decoration: underline; }
 .neutral-public main { flex: 1; display: flex; align-items: center; padding: 80px 0 100px; }
 .neutral-message { max-width: 620px; }
-.neutral-public h1 { font-size: 56px; line-height: 1.12; letter-spacing: 0; color: var(--primary); margin: 0 0 28px; }
+.neutral-public h1 { font-family: inherit; font-size: 56px; font-weight: 550; line-height: 1.12; letter-spacing: 0; color: var(--primary, #245A38); margin: 0 0 28px; }
 .neutral-message p { font-size: 19px; line-height: 1.75; margin: 0 0 36px; max-width: 540px; }
-.neutral-primary { display: inline-flex; align-items: center; gap: 24px; padding: 14px 24px; border-radius: var(--radius); color: var(--primary-foreground); background: var(--primary); text-decoration: none; font-weight: 600; }
-.neutral-primary:hover { background: var(--brand-dark); }
-.neutral-footer { border-top: 1px solid var(--border); padding: 28px 0 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 13px; color: var(--muted-foreground); }
+.neutral-primary { display: inline-flex; align-items: center; padding: 14px 24px; border-radius: var(--radius, 4px); color: var(--primary-foreground, #FFFFFF); background: var(--primary, #245A38); text-decoration: none; font-weight: 600; }
+.neutral-primary:hover { background: var(--brand-dark, #173D28); }
+.neutral-footer { border-top: 1px solid var(--border, #DFE1E4); padding: 28px 0 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 13px; color: var(--muted-foreground, #5A6066); }
 .neutral-footer p { margin: 0; line-height: 1.8; }
-.neutral-footer p:first-child { font-weight: 600; color: var(--foreground); }
-.neutral-footer a { color: var(--primary); }
+.neutral-footer p:first-child { font-weight: 600; color: var(--foreground, #303338); }
+.neutral-footer a { color: var(--primary, #245A38); }
 .neutral-policy { max-width: 720px; padding-bottom: 20px; }
 .neutral-policy h1 { font-size: 36px; overflow-wrap: anywhere; }
 .neutral-policy-section { margin-top: 36px; }
-.neutral-policy h2 { font-size: 21px; letter-spacing: 0; margin: 0 0 16px; }
+.neutral-policy h2 { font-family: inherit; font-size: 21px; font-weight: 550; letter-spacing: 0; margin: 0 0 16px; }
 .neutral-policy p { margin: 12px 0; }
 @media (max-width: 640px) {
   .neutral-shell { padding: 0 24px; }

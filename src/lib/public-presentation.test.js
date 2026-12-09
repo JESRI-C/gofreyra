@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { CRAWLER_RULES, EMPTY_SITEMAP, ISEN_URL, isPublicPageRequest, NEUTRAL_COPY, publicPageResponse, renderPublicPage } from "./public-presentation";
 import { COPY as PRIVACY_COPY } from "../i18n/pages/privatliv";
 
-const assets = { logo: "/logo.svg", styles: "/styles.css", neutralStyles: "/neutral.css" };
+const assets = { logo: "/logo.svg", styles: "/styles.css", neutralCss: "/* compiled trusted CSS */" };
 
 describe("neutral public presentation boundaries", () => {
   test("all legacy public URLs return the neutral response, including locales and unknown routes", async () => {

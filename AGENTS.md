@@ -7,3 +7,4 @@
 - Brand artwork is rendered only through `src/components/site/brand.tsx` from the exact supplied SVG files (logos as CDN pointers, small motifs as byte-identical copies in `src/assets/brand/`), so marks are never redrawn; colour, radius and type tokens live in `src/styles.css` and decisions are recorded in `.lovable/brand-reference.md`.
 - Page heroes use `PageHero` and section intros `SectionHeader` from `src/components/site/sections.tsx`, so the editorial layout stays consistent across all locales.
 - Public HTML is centrally gated by `public-presentation.ts` at the server entry and request middleware before old routes load; this reversible presentation preserves source, backend/RPC/auth handlers and original privacy copy while preventing legacy marketing metadata from being served.
+- Embed neutral-critical CSS from Vite `?inline` in public HTML, with brand-token fallbacks; SSR-only stylesheet URLs may not be emitted in the client deployment.
